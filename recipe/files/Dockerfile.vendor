@@ -5,7 +5,7 @@ FROM golang:1.26.11-bookworm@sha256:dc40a13b61304647ed7e5d581d246b86413dfc29d63c
 RUN apt-get update && apt-get install -y --no-install-recommends git ca-certificates curl gnupg make unzip && \
     curl -fsSL --retry 5 -o /tmp/node-v22.23.5-linux-x64.tar.gz https://nodejs.org/dist/v22.23.5/node-v22.23.5-linux-x64.tar.gz && echo 'c54118104acc524633b5abe106bbf44a53126ec8b4e5fa105cb92b5d7de8a1a1  /tmp/node-v22.23.5-linux-x64.tar.gz' | sha256sum -c - && tar -xzf /tmp/node-v22.23.5-linux-x64.tar.gz -C /usr/local --strip-components 1 --no-same-owner && rm /tmp/node-v22.23.5-linux-x64.tar.gz && node --version && rm -rf /var/lib/apt/lists/*
 WORKDIR /src
-RUN git clone --depth 1 --branch v4.20.5 -q https://github.com/zitadel/zitadel . && test "$(git rev-parse HEAD)" = 59827a8ec6dd0c23acbba5d0ebdf41fdc857d66c
+RUN git clone --depth 1 --branch v4.21.0 -q https://github.com/zitadel/zitadel . && test "$(git rev-parse HEAD)" = 09bc53d6b7ff8008fa412aa785abde111fe775dd
 RUN export PATH="${PWD}/.artifacts/bin/linux/amd64:$PATH" GOFLAGS=-buildvcs=false GOTOOLCHAIN=local COREPACK_ENABLE_DOWNLOAD_PROMPT=0 && \
     corepack enable && \
     pnpm install --frozen-lockfile && \
@@ -39,7 +39,7 @@ ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOWORK=off
 RUN floor() { e=$(mktemp); cur=$(go list -mod=mod -m -f '{{.Version}}' "$1" 2>"$e") || { grep -q 'not a known dependency' "$e" && return 0; cat "$e" >&2; return 1; }; [ -n "$cur" ] || return 0; [ "$(printf '%s\n%s\n' "$cur" "$2" | sort -V | tail -1)" = "$cur" ] || go mod edit -require="$1@$2"; }; floor golang.org/x/crypto v0.56.0 && floor golang.org/x/net v0.62.0 && floor golang.org/x/text v0.38.0 && floor golang.org/x/sys v0.46.0 && floor google.golang.org/grpc v1.83.2 && floor github.com/go-chi/chi/v5 v5.3.2 && floor github.com/klauspost/compress v1.20.2 && floor github.com/go-jose/go-jose/v4 v4.1.6 && \
     go mod tidy -e && go mod vendor && rm -f go.work go.work.sum && rm -rf .git node_modules
 # chiselled runtime (runtime_base): the files the slices need, cut from Ubuntu's own .debs by Canonical's chisel
-FROM ubuntu:24.04@sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289 AS chiselcut
+FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2 AS chiselcut
 ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl file zstd && rm -rf /var/lib/apt/lists/*
 RUN curl -fsSL -o /tmp/chisel.tgz https://github.com/canonical/chisel/releases/download/v1.5.1/chisel_v1.5.1_linux_amd64.tar.gz && \

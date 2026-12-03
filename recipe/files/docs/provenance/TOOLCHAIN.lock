@@ -29,7 +29,7 @@
     }
   ],
   "build_method": "source-rebuild-go",
-  "chain_id": 933,
+  "chain_id": 1413,
   "dep_bumps": [
     {
       "module": "golang.org/x/crypto",
@@ -85,7 +85,7 @@
       "role": "offline_builder"
     },
     {
-      "digest": "sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289",
+      "digest": "sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2",
       "ref": "ubuntu:24.04",
       "role": "base"
     }
@@ -99,14 +99,14 @@
   "slug": "zitadel",
   "source": {
     "builder_image": "golang:1.26.11-bookworm",
-    "commit": "59827a8ec6dd0c23acbba5d0ebdf41fdc857d66c",
-    "commit_epoch": 1795029462,
+    "commit": "09bc53d6b7ff8008fa412aa785abde111fe775dd",
+    "commit_epoch": 1796115050,
     "go_version_required": "1.25.0",
-    "ref": "v4.20.5",
+    "ref": "v4.21.0",
     "repo": "https://github.com/zitadel/zitadel",
-    "source_date_epoch": 1795404451,
+    "source_date_epoch": 1796194476,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release v4.20.5-CE-ubuntu24.04-r1 was cut (2026-11-23T03:27:31Z), by scripts/retarget.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 59827a8ec6dd, dated 2026-11-18T19:17:42Z (source.commit_epoch).",
+    "source_date_epoch_provenance": "the time release v4.21.0-CE-ubuntu24.04-r1 was cut (2026-12-02T06:54:36Z), by scripts/retarget.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 09bc53d6b7ff, dated 2026-12-01T08:50:50Z (source.commit_epoch).",
     "vendor_build": {
       "cmds": [
         "export PATH=\"${PWD}/.artifacts/bin/linux/amd64:$PATH\" GOFLAGS=-buildvcs=false GOTOOLCHAIN=local COREPACK_ENABLE_DOWNLOAD_PROMPT=0",
@@ -149,5 +149,5 @@
       ]
     }
   },
-  "version": "v4.20.5"
+  "version": "v4.21.0"
 }

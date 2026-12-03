@@ -1,14 +1,16 @@
-# Build kit for `readystack/zitadel:v4.20.5-CE-ubuntu24.04-r1`
+# Build kit for `readystack/zitadel:v4.21.0-CE-ubuntu24.04-r1`
 
-This archive rebuilds the linux/amd64 image `readystack/zitadel:v4.20.5-CE-ubuntu24.04-r1` from its own contents, with the network off, and checks the result against the image digest ReadyStack published, `sha256:9e37b8a0a42b9609fe2f0b440e615099d4de59c72afad8f32cee9b97c3e53a92` (also in `TARGET_DIGEST.txt`). It holds everything the build needs, not the image itself.
+This archive rebuilds the linux/amd64 image `readystack/zitadel:v4.21.0-CE-ubuntu24.04-r1` from its own contents, with the network off, and checks the result against the image digest ReadyStack published, `sha256:7c29c41675ac6d60ea840c72340d40e973f4e7c51c840e714dd277f8429da991` (also in `TARGET_DIGEST.txt`). It holds everything the build needs, not the image itself.
+
+Every release of this kit, its recipe and its defect issues are published at https://github.com/readystack-dev/zitadel; the product page is https://readystack.dev/products/zitadel.
 
 ## Rebuild it
 
 You need linux/amd64 Docker with `buildx` 0.30 or later, `jq` and `tar` (docs/REBUILD.md lists the rest, if any, and the hardware ReadyStack used).
 
 ```
-tar -xpzf ReadyStack-zitadel-v4.20.5-CE-ubuntu24.04-r1.tar.gz    # -p keeps each file's mode
-cd v4.20.5-CE-ubuntu24.04-r1
+tar -xpzf ReadyStack-zitadel-v4.21.0-CE-ubuntu24.04-r1.tar.gz    # -p keeps each file's mode
+cd v4.21.0-CE-ubuntu24.04-r1
 ./BUILD_OFFLINE.sh            # builds with the network off, from this archive alone
 ./VERIFY_OFFLINE.sh           # compares the rebuilt digest with the published one, then checks the image
 ```
@@ -23,8 +25,8 @@ ReadyStack signs this archive's `rebuild.json` with its release key once the fin
 
 ```
 curl -fsSLo ../cosign.pub https://readystack.dev/keys/cosign.pub
-curl -fsSLo ../ReadyStack-zitadel-v4.20.5-CE-ubuntu24.04-r1.rebuild.json.sigstore https://readystack.dev/api/kit/zitadel/v4.20.5-CE-ubuntu24.04-r1/files/ReadyStack-zitadel-v4.20.5-CE-ubuntu24.04-r1.rebuild.json.sigstore
-python3 docs/rebuild-bundle/rebuild_bundle.py validate . --key ../cosign.pub --signature ../ReadyStack-zitadel-v4.20.5-CE-ubuntu24.04-r1.rebuild.json.sigstore
+curl -fsSLo ../ReadyStack-zitadel-v4.21.0-CE-ubuntu24.04-r1.rebuild.json.sigstore https://readystack.dev/api/kit/zitadel/v4.21.0-CE-ubuntu24.04-r1/files/ReadyStack-zitadel-v4.21.0-CE-ubuntu24.04-r1.rebuild.json.sigstore
+python3 docs/rebuild-bundle/rebuild_bundle.py validate . --key ../cosign.pub --signature ../ReadyStack-zitadel-v4.21.0-CE-ubuntu24.04-r1.rebuild.json.sigstore
 ```
 
 `validate` needs Python 3 and cosign. Without building anything it checks the signature over `rebuild.json`, every file's checksum, the tree hash over every file's path, mode and content, each base image layout's digest and the builder archive. `verify`, with the same arguments, also rebuilds with the builder's network egress blocked and exits 0 only when the rebuilt digest is the published one (docs/REBUILD.md).
