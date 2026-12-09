@@ -1,9 +1,9 @@
 {
   "bases": [
     {
-      "digest": "sha256:79ecd0a7157c7a4cf3b281ced8465350591bf54fedab540e75374a003e1fde7e",
-      "layout": "bases/golang_1.26.11-bookworm_dc40a13b6130.oci",
-      "ref": "golang:1.26.11-bookworm@sha256:dc40a13b61304647ed7e5d581d246b86413dfc29d63c6d018310feb93cd98fc0"
+      "digest": "sha256:e3f6547f673c938b5f12db74f18a76c619f4c424cdd2939a56fd8b49d18e169c",
+      "layout": "bases/golang_1.26.12-bookworm_3b99e9aac875.oci",
+      "ref": "golang:1.26.12-bookworm@sha256:3b99e9aac875be108f84977411858dff8155b1ee26f154a4c025139f7b3353ff"
     },
     {
       "digest": "sha256:b7521181b30c566b297c6b60a0a59124213353c05552c67c76285ffef2866486",
@@ -21,16 +21,16 @@
     "context": ".",
     "dockerfile": "Dockerfile.offline.pinned",
     "mtime_policy": "clamp",
-    "source_date_epoch": 1796194476,
-    "tree_hash": "sha256:ea48539a9132a3cd881a23390e3d2e9f8b598f7eab5ccd14fd739056eab8d2b3"
+    "source_date_epoch": 1796790070,
+    "tree_hash": "sha256:01233c0b902591c0b797c1e3126988ab16351a46eb836ee3cb3b0c17e837138e"
   },
   "probe": {
     "skip": "this image needs pg (not part of this archive); boot it with your own services as the admin handbook describes"
   },
   "schema": "readystack-rebuild-bundle/v0.1",
   "subject": {
-    "config_digest": "sha256:edd4b883138d3bd31cb333e5b24f869debbe1c96bb1fe0c9bf30c78fa6d1e7f5",
-    "image_manifest_digest": "sha256:7c29c41675ac6d60ea840c72340d40e973f4e7c51c840e714dd277f8429da991",
-    "name": "docker.io/readystack/zitadel:v4.21.0-CE-ubuntu24.04-r1"
+    "config_digest": "sha256:d2f6803eb93095482b17bba197280f99dd1713cc5f7785eee7fb0dc5ee5e50fc",
+    "image_manifest_digest": "sha256:c52a9fb3d57c7c7fa3ae613854034e6db8dde20ce69b09b06fc672000b12beef",
+    "name": "docker.io/readystack/zitadel:v4.21.0-CE-ubuntu24.04-r2"
   }
 }

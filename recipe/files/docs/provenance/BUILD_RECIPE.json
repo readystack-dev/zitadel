@@ -1,12 +1,12 @@
 {
   "schema": "kitforge.build_recipe.v1",
   "slug": "zitadel",
-  "image": "readystack/zitadel:v4.21.0-CE-ubuntu24.04-r1",
+  "image": "readystack/zitadel:v4.21.0-CE-ubuntu24.04-r2",
   "build_method": "source-rebuild-go",
   "source": {
     "repo": "https://github.com/zitadel/zitadel",
     "ref": "v4.21.0",
-    "builder_image": "golang:1.26.11-bookworm",
+    "builder_image": "golang:1.26.12-bookworm",
     "go_version_required": "1.25.0",
     "_version_note": "v4.15.3 is the LATEST zitadel GA (gh api repos/zitadel/zitadel/releases/latest => v4.15.3, published 2026-06-22; commit e2886a61670ca8fd41c9434f87036546e5620bcc). go.mod directive is `go 1.25.0` / `toolchain go1.25.8`; the builder is golang:1.26-bookworm with GOTOOLCHAIN=local (set by render_l009_kit) so the current 1.26 toolchain compiles, never the stale go.mod-pinned go1.25.8 \u2014 building against the newer Go stdlib is the dominant stale-stdlib-in-binary CVE remediation. ldflags version var is github.com/zitadel/zitadel/cmd/build.version (default 'dev'); the offline stage MUST stamp -X .../cmd/build.version=v4.15.3 explicitly (the --depth-1 vendored tree has no git tag for build.go to derive from).",
     "vendor_build": {
@@ -51,8 +51,8 @@
         "sha256": "c54118104acc524633b5abe106bbf44a53126ec8b4e5fa105cb92b5d7de8a1a1"
       }
     },
-    "source_date_epoch": 1796194476,
-    "source_date_epoch_provenance": "the time release v4.21.0-CE-ubuntu24.04-r1 was cut (2026-12-02T06:54:36Z), by scripts/retarget.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 09bc53d6b7ff, dated 2026-12-01T08:50:50Z (source.commit_epoch).",
+    "source_date_epoch": 1796790070,
+    "source_date_epoch_provenance": "the time release v4.21.0-CE-ubuntu24.04-r2 was cut (2026-12-09T04:21:10Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 09bc53d6b7ff, dated 2026-12-01T08:50:50Z (source.commit_epoch).",
     "commit": "09bc53d6b7ff8008fa412aa785abde111fe775dd",
     "commit_epoch": 1796115050,
     "source_date_epoch_basis": "release-cut"
