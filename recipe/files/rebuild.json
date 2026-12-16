@@ -1,14 +1,14 @@
 {
   "bases": [
     {
-      "digest": "sha256:e3f6547f673c938b5f12db74f18a76c619f4c424cdd2939a56fd8b49d18e169c",
-      "layout": "bases/golang_1.26.12-bookworm_3b99e9aac875.oci",
-      "ref": "golang:1.26.12-bookworm@sha256:3b99e9aac875be108f84977411858dff8155b1ee26f154a4c025139f7b3353ff"
+      "digest": "sha256:98a349c745bacbe5a9d82c4bdf1547eae9ce476a7e40a950b9b3fde86dc958f4",
+      "layout": "bases/golang_1.27.5-bookworm_d4287285014a.oci",
+      "ref": "golang:1.27.5-bookworm@sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f"
     },
     {
-      "digest": "sha256:b7521181b30c566b297c6b60a0a59124213353c05552c67c76285ffef2866486",
-      "layout": "bases/ubuntu_24.04_261d8cb462e9.oci",
-      "ref": "ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2"
+      "digest": "sha256:2cdbdced2e493da98397988c0b9d4da21e8d4e4294a9bda51ee17d2df95e246a",
+      "layout": "bases/ubuntu_24.04_71ce974fca84.oci",
+      "ref": "ubuntu:24.04@sha256:71ce974fca8456629225ce15108a7d8907a5a24da3afc1d45936d043dbf0d8eb"
     }
   ],
   "engine": {
@@ -21,16 +21,16 @@
     "context": ".",
     "dockerfile": "Dockerfile.offline.pinned",
     "mtime_policy": "clamp",
-    "source_date_epoch": 1796790070,
-    "tree_hash": "sha256:01233c0b902591c0b797c1e3126988ab16351a46eb836ee3cb3b0c17e837138e"
+    "source_date_epoch": 1797415727,
+    "tree_hash": "sha256:c73d22f944b6950be6651b48c918dd333a932d7bae09635fa0b559581f67f961"
   },
   "probe": {
     "skip": "this image needs pg (not part of this archive); boot it with your own services as the admin handbook describes"
   },
   "schema": "readystack-rebuild-bundle/v0.1",
   "subject": {
-    "config_digest": "sha256:d2f6803eb93095482b17bba197280f99dd1713cc5f7785eee7fb0dc5ee5e50fc",
-    "image_manifest_digest": "sha256:c52a9fb3d57c7c7fa3ae613854034e6db8dde20ce69b09b06fc672000b12beef",
-    "name": "docker.io/readystack/zitadel:v4.21.0-CE-ubuntu24.04-r2"
+    "config_digest": "sha256:88e694a38768ad04fc1aaf190b7eb24f9fe30ce251b069dd608eecd28d5b2e7a",
+    "image_manifest_digest": "sha256:aafc1b1db436a4a35f9c1ce90072dfd606b094896ee55e22099252748122bb94",
+    "name": "docker.io/readystack/zitadel:v4.21.0-CE-ubuntu24.04-r3"
   }
 }
