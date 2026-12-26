@@ -3,19 +3,19 @@
 FROM golang:1.27.5-bookworm@sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f AS build_zitadel
 WORKDIR /src
 COPY vendored/zitadel-src/ .
-ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOWORK=off GOFLAGS="-mod=vendor -buildvcs=false" GOPROXY=off SOURCE_DATE_EPOCH=1797415727
-RUN go build -trimpath -ldflags='-s -w -X github.com/zitadel/zitadel/cmd/build.version=v4.21.0' -o /zitadel . && /zitadel --version && \
+ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOWORK=off GOFLAGS="-mod=vendor -buildvcs=false" GOPROXY=off SOURCE_DATE_EPOCH=1798253579
+RUN go build -trimpath -ldflags='-s -w -X github.com/zitadel/zitadel/cmd/build.version=v4.23.2' -o /zitadel . && /zitadel --version && \
     { readelf -lW /zitadel | sed -n 's/.*Requesting program interpreter: \(.*\)]$/\1/p'; readelf -dW /zitadel | sed -n 's/.*Shared library: \[\(.*\)\]$/\1/p'; } > /zitadel.needs
 # rs-probe: the HEALTHCHECK helper (standard library only, from the kit's rs-probe.go)
 FROM golang:1.27.5-bookworm@sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f AS build_rs_probe
 WORKDIR /probe
 COPY rs-probe.go main.go
 COPY rs-probe.mod go.mod
-ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOFLAGS="-buildvcs=false" GOPROXY=off SOURCE_DATE_EPOCH=1797415727
+ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOFLAGS="-buildvcs=false" GOPROXY=off SOURCE_DATE_EPOCH=1798253579
 RUN go build -trimpath -ldflags='-s -w' -o /rs-probe .
 # the chiselled rootfs (vendored/chisel, cut by Dockerfile.vendor), the service user, the binaries
 FROM ubuntu:24.04@sha256:71ce974fca8456629225ce15108a7d8907a5a24da3afc1d45936d043dbf0d8eb AS rootfs
-ARG SOURCE_DATE_EPOCH=1797415727
+ARG SOURCE_DATE_EPOCH=1798253579
 ADD vendored/chisel/rootfs.tar /rootfs/
 RUN printf 'zitadel:x:999:999::/home/zitadel:/bin/sh\n' >> /rootfs/etc/passwd && printf 'zitadel:x:999:\n' >> /rootfs/etc/group && \
     mkdir -p /rootfs/home/zitadel && chown -R 999:999 /rootfs/home/zitadel
@@ -36,15 +36,15 @@ RUN --mount=type=bind,source=vendored/chisel,target=/chisel set -eu; \
       { echo "/var/lib/dpkg/status does not list every package of vendored/chisel/packages.tsv" >&2; exit 1; }; \
     rm -rf /rootfs/var/log/dpkg.log /rootfs/var/log/alternatives.log /rootfs/var/log/apt /rootfs/var/cache/ldconfig/aux-cache /rootfs/var/cache/fontconfig
 FROM scratch
-ARG SOURCE_DATE_EPOCH=1797415727
+ARG SOURCE_DATE_EPOCH=1798253579
 COPY --from=rootfs /rootfs/ /
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin ZITADEL_DEFAULTINSTANCE_FEATURES_LOGINV2_REQUIRED=false
 LABEL org.opencontainers.image.licenses="AGPL-3.0-only"
-LABEL com.readystack.license.disclosure="This image includes ZITADEL (https://github.com/zitadel/zitadel), licensed under AGPL-3.0-only. Modifications: one line in internal/i18n/translator.go stops the 'missing translation' warning from logging its arguments, which include one-time password-reset, email-verification and initial-password codes; full diff at https://readystack.dev/source/zitadel/v4.21.0/zitadel-v4.21.0-readystack.patch. Other security patches are applied only via vendored updates to upstream-published Go-module and apt dependencies (unmodified). ReadyStack license holders have access to the image build recipe and patched-package manifest on request via contact@readystack.dev."
+LABEL com.readystack.license.disclosure="This image includes ZITADEL (https://github.com/zitadel/zitadel), licensed under AGPL-3.0-only. Modifications: one line in internal/i18n/translator.go stops the 'missing translation' warning from logging its arguments, which include one-time password-reset, email-verification and initial-password codes; full diff at https://readystack.dev/source/zitadel/v4.23.2/zitadel-v4.23.2-readystack.patch. Other security patches are applied only via vendored updates to upstream-published Go-module and apt dependencies (unmodified). ReadyStack license holders have access to the image build recipe and patched-package manifest on request via contact@readystack.dev."
 LABEL org.opencontainers.image.title="ZITADEL"
 LABEL org.opencontainers.image.source="https://github.com/readystack-dev/zitadel"
-LABEL org.opencontainers.image.version="v4.21.0-CE-ubuntu24.04-r3"
-LABEL org.opencontainers.image.revision="09bc53d6b7ff8008fa412aa785abde111fe775dd"
+LABEL org.opencontainers.image.version="v4.23.2-CE-ubuntu24.04-r1"
+LABEL org.opencontainers.image.revision="b1aad4be89f27701400946460578f998db486d6e"
 LABEL readystack.upstream.source="https://github.com/zitadel/zitadel"
 LABEL org.opencontainers.image.url="https://readystack.dev/products/zitadel"
 LABEL org.opencontainers.image.documentation="https://github.com/readystack-dev/zitadel#readme"

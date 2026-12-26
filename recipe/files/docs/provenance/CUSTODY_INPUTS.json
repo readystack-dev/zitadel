@@ -2,8 +2,8 @@
   "schema": "kitforge.custody_inputs.v1",
   "slug": "zitadel",
   "repo": "https://github.com/zitadel/zitadel",
-  "ref": "v4.21.0",
-  "commit": "09bc53d6b7ff8008fa412aa785abde111fe775dd",
+  "ref": "v4.23.2",
+  "commit": "b1aad4be89f27701400946460578f998db486d6e",
   "edition": "CE",
   "ce_audit": {
     "ce_only": true,

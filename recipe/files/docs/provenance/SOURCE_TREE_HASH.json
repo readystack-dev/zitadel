@@ -2,8 +2,8 @@
   "schema": "kitforge.source_tree_hash.v1",
   "slug": "zitadel",
   "repo": "https://github.com/zitadel/zitadel",
-  "ref": "v4.21.0",
-  "commit": "09bc53d6b7ff8008fa412aa785abde111fe775dd",
-  "tree_listing_sha256": "82772880ab3251c92b3b8b54fbc46080c2b630a7b9e1fd1951bfa08cea962fbd",
-  "file_count": 9714
+  "ref": "v4.23.2",
+  "commit": "b1aad4be89f27701400946460578f998db486d6e",
+  "tree_listing_sha256": "820c850a9a854a3893f5e566f16ee0b8c55c458bb289b6e10c99bf53c5228d00",
+  "file_count": 9712
 }

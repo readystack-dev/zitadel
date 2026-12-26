@@ -5,7 +5,7 @@ FROM golang:1.27.5-bookworm@sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120
 RUN apt-get update && apt-get install -y --no-install-recommends git ca-certificates curl gnupg make unzip && \
     curl -fsSL --retry 5 -o /tmp/node-v22.24.0-linux-x64.tar.gz https://nodejs.org/dist/v22.24.0/node-v22.24.0-linux-x64.tar.gz && echo '041b90ba23e6cdf953295aa9eb437e4eba1e161eb492d52b63c1860ae428a463  /tmp/node-v22.24.0-linux-x64.tar.gz' | sha256sum -c - && tar -xzf /tmp/node-v22.24.0-linux-x64.tar.gz -C /usr/local --strip-components 1 --no-same-owner && rm /tmp/node-v22.24.0-linux-x64.tar.gz && node --version && rm -rf /var/lib/apt/lists/*
 WORKDIR /src
-RUN git clone --depth 1 --branch v4.21.0 -q https://github.com/zitadel/zitadel . && test "$(git rev-parse HEAD)" = 09bc53d6b7ff8008fa412aa785abde111fe775dd
+RUN git clone --depth 1 --branch v4.23.2 -q https://github.com/zitadel/zitadel . && test "$(git rev-parse HEAD)" = b1aad4be89f27701400946460578f998db486d6e
 RUN export PATH="${PWD}/.artifacts/bin/linux/amd64:$PATH" GOFLAGS=-buildvcs=false GOTOOLCHAIN=local COREPACK_ENABLE_DOWNLOAD_PROMPT=0 && \
     corepack enable && \
     pnpm install --frozen-lockfile && \

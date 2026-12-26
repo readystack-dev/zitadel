@@ -1,6 +1,6 @@
-image_manifest_digest=sha256:aafc1b1db436a4a35f9c1ce90072dfd606b094896ee55e22099252748122bb94
-config_digest=sha256:88e694a38768ad04fc1aaf190b7eb24f9fe30ce251b069dd608eecd28d5b2e7a
-tag=readystack/zitadel:v4.21.0-CE-ubuntu24.04-r3
+image_manifest_digest=sha256:35e5ed5d96e338c80fc36638e8c52603de95c9a0b39d5dd0944a6bd11ff2a42f
+config_digest=sha256:7a6d56e571df28fa30c48b3c1a235934bf5706dd7b80f288018e612b99021dd7
+tag=readystack/zitadel:v4.23.2-CE-ubuntu24.04-r1
 probe_port=8080
 probe_path=/debug/healthz
 probe_timeout=180
