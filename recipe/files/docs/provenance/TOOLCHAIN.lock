@@ -34,7 +34,7 @@
     }
   ],
   "build_method": "source-rebuild-go",
-  "chain_id": 1783,
+  "chain_id": 1821,
   "dep_bumps": [
     {
       "module": "golang.org/x/crypto",
@@ -75,6 +75,11 @@
       "module": "github.com/go-jose/go-jose/v4",
       "to": "v4.1.6",
       "why": "GHSA-mgcc-cww5-fp2q / CVE-2026-116587 (high, published 2026-10-27): github.com/go-jose/go-jose/v4 v4.1.4 -> v4.1.6 (scripts/cve-floor.py)"
+    },
+    {
+      "module": "go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc",
+      "to": "v0.24.0",
+      "why": "GHSA-49pp-h3pg-v763, GHSA-fjhj-hvgg-j937, GHSA-g3pw-h497-xqr9: go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc v0.23.0 -> 0.24.0"
     }
   ],
   "expected_residuals": [],
@@ -109,9 +114,9 @@
     "go_version_required": "1.25.0",
     "ref": "v4.23.2",
     "repo": "https://github.com/zitadel/zitadel",
-    "source_date_epoch": 1798253579,
+    "source_date_epoch": 1798700810,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release v4.23.2-CE-ubuntu24.04-r1 was cut (2026-12-26T02:52:59Z), by scripts/retarget.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit b1aad4be89f2, dated 2026-12-22T15:42:58Z (source.commit_epoch).",
+    "source_date_epoch_provenance": "the time release v4.23.2-CE-ubuntu24.04-r2 was cut (2026-12-31T07:06:50Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit b1aad4be89f2, dated 2026-12-22T15:42:58Z (source.commit_epoch).",
     "vendor_build": {
       "cmds": [
         "export PATH=\"${PWD}/.artifacts/bin/linux/amd64:$PATH\" GOFLAGS=-buildvcs=false GOTOOLCHAIN=local COREPACK_ENABLE_DOWNLOAD_PROMPT=0",

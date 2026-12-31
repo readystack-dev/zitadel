@@ -21,16 +21,16 @@
     "context": ".",
     "dockerfile": "Dockerfile.offline.pinned",
     "mtime_policy": "clamp",
-    "source_date_epoch": 1798253579,
-    "tree_hash": "sha256:6f0969be35ed279d0d4129659934584bf4eece95801815c6e93aff402aa9e3c2"
+    "source_date_epoch": 1798700810,
+    "tree_hash": "sha256:87b82d9ab67ce22594a70e7a9428035c2d20aaad8c3fd2f6cadc8548aab4956d"
   },
   "probe": {
     "skip": "this image needs pg (not part of this archive); boot it with your own services as the admin handbook describes"
   },
   "schema": "readystack-rebuild-bundle/v0.1",
   "subject": {
-    "config_digest": "sha256:7a6d56e571df28fa30c48b3c1a235934bf5706dd7b80f288018e612b99021dd7",
-    "image_manifest_digest": "sha256:35e5ed5d96e338c80fc36638e8c52603de95c9a0b39d5dd0944a6bd11ff2a42f",
-    "name": "docker.io/readystack/zitadel:v4.23.2-CE-ubuntu24.04-r1"
+    "config_digest": "sha256:840fa235153693aa7edd4e88be8a2a83f7bf19a4db6b1317a8b5bbb4254cfde3",
+    "image_manifest_digest": "sha256:8c63b17322a0bfed198b38aab0f4a4cafb3f4b98a709dfb9ae2fb9239ea16954",
+    "name": "docker.io/readystack/zitadel:v4.23.2-CE-ubuntu24.04-r2"
   }
 }
